@@ -1,297 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Kerolos A. Nagy - Computer Science Student, Web Developer and Technology Enthusiast">
-
+    <meta name="description" content="Kerolos A. Nagy - Computer Science Student">
     <title>Kerolos A. Nagy | Portfolio</title>
-
     <link rel="stylesheet" href="STYLE.CSS">
 </head>
-
 <body>
 
-    <!-- HEADER -->
+<header>
+    <a href="#home" class="logo">K.N</a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <header>
-        <a href="#home" class="logo">K.N</a>
+<section id="home">
+    <p class="welcome">WELCOME TO MY DIGITAL WORLD</p>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+    <img src="profile.jpg" alt="Kerolos A. Nagy" class="profile-photo">
 
+    <h1>KEROLOS A. NAGY</h1>
 
-    <!-- HOME -->
+    <h2 class="typing-line">I AM A <span id="typing"></span></h2>
 
-    <section id="home">
+    <p class="home-description">
+        Building the future, one line of code at a time.
+    </p>
 
-        <p class="welcome">WELCOME TO MY DIGITAL WORLD</p>
-<img src="profile.jpg" alt="Kerolos A. Nagy" class="profile-photo">
-        <h1>KEROLOS A. NAGY</h1>
+    <a href="#projects" class="main-button">Explore My Work</a>
+</section>
 
-        <h2 class="typing-line">
-            I AM A <span id="typing"></span>
-        </h2>
+<section id="about" class="section">
+    <h2>ABOUT ME</h2>
+    <div class="about-content">
+        <p>I'm Kerolos, a Computer Science student interested in programming and technology.</p>
+        <p>I'm currently learning web development and improving my coding skills.</p>
+        <p>My goal is to become a professional developer and build creative digital solutions.</p>
+    </div>
+</section>
 
-        <p class="home-description">
-            Building the future, one line of code at a time.
-        </p>
+<section id="education" class="section">
+    <h2>MY EDUCATION</h2>
+    <div class="education-card">
+        <h3>New Cairo Academy</h3>
+        <h4>Computer Science</h4>
+        <p>Information Systems Department</p>
+        <p>Expected Graduation: 2027</p>
+    </div>
+</section>
 
-        <a href="#projects" class="main-button">
-            Explore My Work
-        </a>
+<section id="skills" class="section">
+    <h2>MY SKILLS</h2>
+    <p class="section-description">My current learning journey in programming and technology.</p>
 
-    </section>
-
-
-    <!-- ABOUT -->
-
-    <section id="about" class="section">
-
-        <h2>ABOUT ME</h2>
-
-        <div class="about-content">
-
-            <p>
-                I'm Kerolos, a Computer Science student
-                interested in programming and technology.
-            </p>
-
-            <p>
-                I'm currently learning web development
-                and improving my coding skills.
-            </p>
-
-            <p>
-                My goal is to become a professional developer
-                and build creative digital solutions.
-            </p>
-
+    <div class="skills-container">
+        <div class="skill">
+            <div class="skill-info"><h3>HTML</h3><span>Learning</span></div>
+            <div class="skill-bar"><div class="skill-progress html"></div></div>
         </div>
 
-    </section>
-
-
-    <!-- EDUCATION -->
-
-    <section id="education" class="section">
-
-        <h2>MY EDUCATION</h2>
-
-        <div class="education-card">
-
-            <h3>New Cairo Academy</h3>
-
-            <h4>Computer Science</h4>
-
-            <p>Information Systems Department</p>
-
-            <p>Expected Graduation: 2027</p>
-
+        <div class="skill">
+            <div class="skill-info"><h3>CSS</h3><span>Learning</span></div>
+            <div class="skill-bar"><div class="skill-progress css"></div></div>
         </div>
 
-    </section>
-
-
-    <!-- SKILLS -->
-
-    <section id="skills" class="section">
-
-        <h2>MY SKILLS</h2>
-
-        <p class="section-description">
-            My current learning journey in programming and technology.
-        </p>
-
-        <div class="skills-container">
-
-            <div class="skill">
-
-                <div class="skill-info">
-                    <h3>HTML</h3>
-                    <span>Learning</span>
-                </div>
-
-                <div class="skill-bar">
-                    <div class="skill-progress html"></div>
-                </div>
-
-            </div>
-
-
-            <div class="skill">
-
-                <div class="skill-info">
-                    <h3>CSS</h3>
-                    <span>Learning</span>
-                </div>
-
-                <div class="skill-bar">
-                    <div class="skill-progress css"></div>
-                </div>
-
-            </div>
-
-
-            <div class="skill">
-
-                <div class="skill-info">
-                    <h3>JavaScript</h3>
-                    <span>Learning</span>
-                </div>
-
-                <div class="skill-bar">
-                    <div class="skill-progress javascript"></div>
-                </div>
-
-            </div>
-
-
-            <div class="skill">
-
-                <div class="skill-info">
-                    <h3>Problem Solving</h3>
-                    <span>Developing</span>
-                </div>
-
-                <div class="skill-bar">
-                    <div class="skill-progress problem"></div>
-                </div>
-
-            </div>
-
+        <div class="skill">
+            <div class="skill-info"><h3>JavaScript</h3><span>Learning</span></div>
+            <div class="skill-bar"><div class="skill-progress javascript"></div></div>
         </div>
 
-    </section>
+        <div class="skill">
+            <div class="skill-info"><h3>Problem Solving</h3><span>Developing</span></div>
+            <div class="skill-bar"><div class="skill-progress problem"></div></div>
+        </div>
+    </div>
+</section>
 
+<section id="projects" class="section">
+    <h2>MY PROJECTS</h2>
+    <p class="section-description">My learning projects and creative experiments.</p>
 
-    <!-- PROJECTS -->
+    <div class="project-container">
 
-    <section id="projects" class="section">
-
-        <h2>MY PROJECTS</h2>
-
-        <p class="section-description">
-            My learning projects and creative experiments.
-        </p>
-
-        <div class="project-container">
-
-            <div class="project-card">
-<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Web Development Project" class="project-image">
-                <span class="project-number">01</span>
-
-                <h3>My First Website</h3>
-
-                <p>
-                    My personal portfolio website
-                    built using HTML and CSS.
-                </p>
-
-                <span class="project-tag">HTML / CSS</span>
-
-            </div>
-
-
-            <div class="project-card">
-
-                <span class="project-number">02</span>
-
-                <h3>JavaScript Project</h3>
-
-                <p>
-                    A beginner project to practice
-                    JavaScript and interactive features.
-                </p>
-
-                <span class="project-tag">JavaScript</span>
-
-            </div>
-
-
-            <div class="project-card">
-
-                <span class="project-number">03</span>
-
-                <h3>Coming Soon</h3>
-
-                <p>
-                    More creative projects
-                    and programming experiments.
-                </p>
-
-                <span class="project-tag">In Progress</span>
-
-            </div>
-
+        <div class="project-card">
+            <span class="project-number">01</span>
+            <img class="project-image"
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+            alt="Web Development">
+            <h3>My First Website</h3>
+            <p>My personal portfolio website built using HTML and CSS.</p>
+            <span class="project-tag">HTML / CSS</span>
         </div>
 
-    </section>
-
-
-    <!-- CONTACT -->
-
-    <section id="contact" class="section">
-
-        <h2>CONTACT ME</h2>
-
-        <p class="contact-intro">
-            Have a project or an opportunity?
-            Feel free to contact me.
-        </p>
-
-        <div class="contact-buttons">
-
-            <a href="mailto:Kerolos23mo@icloud.com"
-               class="contact-btn">
-
-                <span>Email Me</span>
-
-            </a>
-
-
-            <a href="https://wa.me/201021036525"
-               class="contact-btn"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <span>WhatsApp Me</span>
-
-            </a>
-
+        <div class="project-card">
+            <span class="project-number">02</span>
+            <img class="project-image"
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"
+            alt="JavaScript Technology">
+            <h3>JavaScript Project</h3>
+            <p>A beginner project to practice JavaScript and interactive features.</p>
+            <span class="project-tag">JavaScript</span>
         </div>
 
-    </section>
+        <div class="project-card">
+            <span class="project-number">03</span>
+            <img class="project-image"
+            src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800"
+            alt="Technology Project">
+            <h3>Coming Soon</h3>
+            <p>More creative projects and programming experiments.</p>
+            <span class="project-tag">In Progress</span>
+        </div>
 
+    </div>
+</section>
 
-    <!-- FOOTER -->
+<section id="contact" class="section">
+    <h2>CONTACT ME</h2>
+    <p class="contact-intro">Have a project or an opportunity? Feel free to contact me.</p>
 
-    <footer>
+    <div class="contact-buttons">
+        <a href="mailto:Kerolos23mo@icloud.com" class="contact-btn">Email Me</a>
+        <a href="https://wa.me/201021036525" class="contact-btn" target="_blank">WhatsApp Me</a>
+    </div>
+</section>
 
-        <p>
-            © 2026 Kerolos A. Nagy
-        </p>
+<footer>
+    <p>© 2026 Kerolos A. Nagy</p>
+    <p>Designed and built with HTML, CSS and JavaScript.</p>
+</footer>
 
-        <p>
-            Designed and built with HTML, CSS and JavaScript.
-        </p>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script src="SCRIPT.JS"></script>
-
+<script src="SCRIPT.JS"></script>
 </body>
-
 </html>
