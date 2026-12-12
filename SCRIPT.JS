@@ -230,7 +230,15 @@ projectDescriptions: german
 
     document.querySelector("#projects h2").textContent = translations.projectsTitle;
     document.querySelector("#projects .section-description").textContent = translations.projectsDescription;
+document.querySelectorAll(".project-card").forEach((card, i) => {
+    if (translations.projectNames[i]) {
+        card.querySelector("h3").textContent = translations.projectNames[i];
+    }
 
+    if (translations.projectDescriptions[i]) {
+        card.querySelector("p").textContent = translations.projectDescriptions[i];
+    }
+});
     document.querySelectorAll(".project-card").forEach((card, i) => {
         if (translations.projectNames[i]) {
             card.querySelector("h3").textContent = translations.projectNames[i];
