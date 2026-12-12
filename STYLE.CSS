@@ -363,3 +363,19 @@ footer {
         font-size: 25px;
     }
 }
+.language-btn {
+    background: transparent;
+    color: #00f7ff;
+    border: 1px solid #00f7ff;
+    padding: 10px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.language-btn:hover {
+    background: #00f7ff;
+    color: #050510;
+    box-shadow: 0 0 15px #00f7ff;
+}
