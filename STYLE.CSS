@@ -628,3 +628,18 @@ footer p {
         0 0 25px #00f7ff,
         0 0 45px #8a2be2;
 }
+.project-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #00f7ff;
+    box-shadow: 0 0 12px rgba(0, 247, 255, 0.3);
+    transition: 0.4s;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #8a2be2;
+}
