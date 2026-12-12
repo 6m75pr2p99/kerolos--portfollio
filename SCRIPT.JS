@@ -143,10 +143,39 @@ function toggleLanguage() {
             : "My current learning journey in programming and technology.",
 
         projectsTitle: german ? "MEINE PROJEKTE" : "MY PROJECTS",
-        projectsDescription: german
-            ? "Meine Lernprojekte und kreativen Experimente."
-            : "My learning projects and creative experiments.",
+        projectsDescription: german ? "Meine Lernprojekte und kreativen Experimente." : "My learning projects and creative experiments.",
 
+projectNames: german
+    ? [
+        "Meine erste Website",
+        "JavaScript-Projekt",
+        "Demnächst",
+        "Fußballanalyse-App",
+        "Deutsch-Lern-App"
+    ]
+    : [
+        "My First Website",
+        "JavaScript Project",
+        "Coming Soon",
+        "Football Analytics App",
+        "German Learning App"
+    ],
+
+projectDescriptions: german
+    ? [
+        "Meine persönliche Portfolio-Website, erstellt mit HTML und CSS.",
+        "Ein Anfängerprojekt zum Üben von JavaScript.",
+        "Weitere kreative Projekte und Programmierexperimente.",
+        "Eine App zur Analyse von Fußballspielern anhand von Videos und Statistiken.",
+        "Eine App zum Deutschlernen mit Wortschatz, Grammatik und Aussprache."
+    ]
+    : [
+        "My personal portfolio website built using HTML and CSS.",
+        "A beginner project to practice JavaScript.",
+        "More creative projects and programming experiments.",
+        "A football performance analysis app using video and statistics.",
+        "A language learning app for German vocabulary, grammar and pronunciation."
+    ],
         projectNames: german
             ? ["Meine erste Website", "JavaScript-Projekt", "Demnächst", "Fußballanalyse-App", "Deutsch-Lern-App"]
             : ["My First Website", "JavaScript Project", "Coming Soon", "Football Analytics App", "German Learning App"],
