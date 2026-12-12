@@ -1,349 +1,297 @@
-/* =========================
-   TYPING ANIMATION
-========================= */
+// ===================================
+// 1. Typing Animation
+// ===================================
 
 const typingElement = document.getElementById("typing");
 
-const words = [
-    "WEB DEVELOPER",
-    "PROGRAMMER",
-    "TECH ENTHUSIAST",
-    "FUTURE SOFTWARE DEVELOPER"
-];
+let currentLanguage = "en";
+let typingTimer;
+let typingIndex = 0;
 
-let wordIndex = 0;
-let letterIndex = 0;
-let isDeleting = false;
+const typingWords = {
+    en: ["WEB DEVELOPER", "PROGRAMMER", "CREATIVE THINKER"],
+    de: ["WEBENTWICKLER", "PROGRAMMIERER", "KREATIVER DENKER"]
+};
 
-function typeeffect() {
+function startTyping() {
+    if (!typingElement) return;
 
-    const currentWord = words[wordIndex];
+    clearTimeout(typingTimer);
 
-    if (isDeleting) {
+    const words = typingWords[currentLanguage];
+    let wordIndex = 0;
+    let deleting = false;
 
-        typingElement.textContent =
-            currentWord.substring(0, letterIndex - 1);
+    function type() {
+        const word = words[wordIndex];
 
-        letterIndex--;
+        if (!deleting) {
+            typingIndex++;
+            typingElement.textContent = word.substring(0, typingIndex);
 
-    } else {
+            if (typingIndex === word.length) {
+                deleting = true;
+                typingTimer = setTimeout(type, 1200);
+                return;
+            }
+        } else {
+            typingIndex--;
+            typingElement.textContent = word.substring(0, typingIndex);
 
-        typingElement.textContent =
-            currentWord.substring(0, letterIndex + 1);
-
-        letterIndex++;
-
-    }
-
-    let speed = isDeleting ? 50 : 100;
-
-    if (!isDeleting && letterIndex === currentWord.length) {
-
-        speed = 1500;
-        isDeleting = true;
-
-    } else if (isDeleting && letterIndex === 0) {
-
-        isDeleting = false;
-
-        wordIndex++;
-
-        if (wordIndex === words.length) {
-            wordIndex = 0;
+            if (typingIndex === 0) {
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+            }
         }
 
-        speed = 500;
-
+        typingTimer = setTimeout(type, deleting ? 45 : 100);
     }
 
-    setTimeout(typeeffect, speed);
-
+    typingIndex = 0;
+    type();
 }
 
-typeeffect();
+startTyping();
 
 
-/* =========================
-   SCROLL REVEAL ANIMATION
-========================= */
+// ===================================
+// 2. Scroll Reveal Animation
+// ===================================
 
 const revealElements = document.querySelectorAll(
-    "#about, #education, #skills, #projects, #contact, .project-card, .education-card, .skill"
+    "section, .project-card, .education-card, .skill"
 );
 
-const revealObserver = new IntersectionObserver(
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("reveal-active");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
 
-    function(entries) {
+    revealElements.forEach(element => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+    });
+} else {
+    revealElements.forEach(element => {
+        element.classList.add("reveal-active");
+    });
+}
 
-        entries.forEach(function(entry) {
 
-            if (entry.isIntersecting) {
+// ===================================
+// 3. Website Translations
+// ===================================
 
-                entry.target.classList.add("reveal-active");
+const translations = {
+    en: {
+        nav: ["Home", "About", "Education", "Skills", "Projects", "Contact"],
+        welcome: "WELCOME TO MY DIGITAL WORLD",
+        tagline: "Building the future, one line of code at a time.",
+        explore: "Explore My Work",
 
-            }
+        aboutTitle: "ABOUT ME",
+        about: [
+            "I'm Kerolos, a Computer Science student interested in programming and technology.",
+            "I'm currently learning web development and improving my coding skills.",
+            "My goal is to become a professional developer and build creative digital solutions."
+        ],
 
-        });
+        educationTitle: "MY EDUCATION",
+        academy: "New Cairo Academy",
+        computer: "Computer Science",
+        department: "Information Systems Department",
+        graduation: "Expected Graduation: 2027",
 
+        skillsTitle: "MY SKILLS",
+        skillsDescription: "My current learning journey in programming and technology.",
+
+        projectsTitle: "MY PROJECTS",
+        projectsDescription: "My learning projects and creative experiments.",
+
+        projectNames: [
+            "My First Website",
+            "JavaScript Project",
+            "Coming Soon",
+            "Football Analytics App",
+            "German Learning App"
+        ],
+
+        projectDescriptions: [
+            "My personal portfolio website built using HTML and CSS.",
+            "A beginner project to practice JavaScript and interactive features.",
+            "More creative projects and programming experiments.",
+            "A football performance analysis app using video and statistics to evaluate players, identify strengths and suggest improvements.",
+            "A language learning app designed to help beginners learn German vocabulary, grammar, pronunciation and conversations."
+        ],
+
+        contactTitle: "CONTACT ME",
+        contactIntro: "Have a project or an opportunity? Feel free to contact me.",
+        email: "Email Me",
+        whatsapp: "WhatsApp Me"
     },
 
-    {
-        threshold: 0.1
+    de: {
+        nav: ["Startseite", "Über mich", "Ausbildung", "Fähigkeiten", "Projekte", "Kontakt"],
+        welcome: "WILLKOMMEN IN MEINER DIGITALEN WELT",
+        tagline: "Die Zukunft gestalten, eine Codezeile nach der anderen.",
+        explore: "Meine Projekte ansehen",
+
+        aboutTitle: "ÜBER MICH",
+        about: [
+            "Ich bin Kerolos und studiere Informatik. Ich interessiere mich für Programmierung und Technologie.",
+            "Ich lerne derzeit Webentwicklung und verbessere meine Programmierkenntnisse.",
+            "Mein Ziel ist es, ein professioneller Entwickler zu werden und kreative digitale Lösungen zu entwickeln."
+        ],
+
+        educationTitle: "MEINE AUSBILDUNG",
+        academy: "New Cairo Akademie",
+        computer: "Informatik",
+        department: "Fachrichtung Informationssysteme",
+        graduation: "Voraussichtlicher Abschluss: 2027",
+
+        skillsTitle: "MEINE FÄHIGKEITEN",
+        skillsDescription: "Meine aktuelle Lernreise in Programmierung und Technologie.",
+
+        projectsTitle: "MEINE PROJEKTE",
+        projectsDescription: "Meine Lernprojekte und kreativen Experimente.",
+
+        projectNames: [
+            "Meine erste Website",
+            "JavaScript-Projekt",
+            "Demnächst",
+            "Fußballanalyse-App",
+            "Deutsch-Lern-App"
+        ],
+
+        projectDescriptions: [
+            "Meine persönliche Portfolio-Website, erstellt mit HTML und CSS.",
+            "Ein Anfängerprojekt zum Üben von JavaScript und interaktiven Funktionen.",
+            "Weitere kreative Projekte und Programmierexperimente.",
+            "Eine App zur Analyse von Fußballspielern anhand von Videos und Statistiken.",
+            "Eine App zum Deutschlernen mit Wortschatz, Grammatik, Aussprache und Gesprächen."
+        ],
+
+        contactTitle: "KONTAKT",
+        contactIntro: "Hast du ein Projekt oder eine Gelegenheit? Kontaktiere mich gerne.",
+        email: "Schreib mir",
+        whatsapp: "WhatsApp kontaktieren"
     }
+};
 
-);
 
-
-revealElements.forEach(function(element) {
-
-    element.classList.add("reveal");
-
-    revealObserver.observe(element);
-
-});
-let currentLanguage = "en";
+// ===================================
+// 4. Change Website Language
+// ===================================
 
 function toggleLanguage() {
-    const german = currentLanguage === "en";
 
-    const translations = {
-        nav: german
-            ? ["Startseite", "Über mich", "Ausbildung", "Fähigkeiten", "Projekte", "Kontakt"]
-            : ["Home", "About", "Education", "Skills", "Projects", "Contact"],
+    currentLanguage = currentLanguage === "en" ? "de" : "en";
 
-        welcome: german ? "WILLKOMMEN IN MEINER DIGITALEN WELT" : "WELCOME TO MY DIGITAL WORLD",
-        typing: german ? "WEBENTWICKLER" : "WEB DEVELOPER",
-        tagline: german
-            ? "Die Zukunft gestalten, eine Codezeile nach der anderen."
-            : "Building the future, one line of code at a time.",
-        explore: german ? "Meine Projekte ansehen" : "Explore My Work",
+    const t = translations[currentLanguage];
 
-        aboutTitle: german ? "ÜBER MICH" : "ABOUT ME",
-        about: german
-            ? [
-                "Ich bin Kerolos und studiere Informatik. Ich interessiere mich für Programmierung und Technologie.",
-                "Ich lerne derzeit Webentwicklung und verbessere meine Programmierkenntnisse.",
-                "Mein Ziel ist es, ein professioneller Entwickler zu werden und kreative digitale Lösungen zu entwickeln."
-            ]
-            : [
-                "I'm Kerolos, a Computer Science student interested in programming and technology.",
-                "I'm currently learning web development and improving my coding skills.",
-                "My goal is to become a professional developer and build creative digital solutions."
-            ],
-
-        educationTitle: german ? "MEINE AUSBILDUNG" : "MY EDUCATION",
-        academy: german ? "New Cairo Akademie" : "New Cairo Academy",
-        computer: german ? "Informatik" : "Computer Science",
-        department: german ? "Fachrichtung Informationssysteme" : "Information Systems Department",
-        graduation: german ? "Voraussichtlicher Abschluss: 2027" : "Expected Graduation: 2027",
-
-        skillsTitle: german ? "MEINE FÄHIGKEITEN" : "MY SKILLS",
-        skillsDescription: german
-            ? "Meine aktuelle Lernreise in Programmierung und Technologie."
-            : "My current learning journey in programming and technology.",
-
-        projectsTitle: german ? "MEINE PROJEKTE" : "MY PROJECTS",
-        projectsDescription: german ? "Meine Lernprojekte und kreativen Experimente." : "My learning projects and creative experiments.",
-
-projectNames: german
-    ? [
-        "Meine erste Website",
-        "JavaScript-Projekt",
-        "Demnächst",
-        "Fußballanalyse-App",
-        "Deutsch-Lern-App"
-    ]
-    : [
-        "My First Website",
-        "JavaScript Project",
-        "Coming Soon",
-        "Football Analytics App",
-        "German Learning App"
-    ],
-
-projectDescriptions: german
-    ? [
-        "Meine persönliche Portfolio-Website, erstellt mit HTML und CSS.",
-        "Ein Anfängerprojekt zum Üben von JavaScript.",
-        "Weitere kreative Projekte und Programmierexperimente.",
-        "Eine App zur Analyse von Fußballspielern anhand von Videos und Statistiken.",
-        "Eine App zum Deutschlernen mit Wortschatz, Grammatik und Aussprache."
-    ]
-    : [
-        "My personal portfolio website built using HTML and CSS.",
-        "A beginner project to practice JavaScript.",
-        "More creative projects and programming experiments.",
-        "A football performance analysis app using video and statistics.",
-        "A language learning app for German vocabulary, grammar and pronunciation."
-    ],
-        projectNames: german
-            ? ["Meine erste Website", "JavaScript-Projekt", "Demnächst", "Fußballanalyse-App", "Deutsch-Lern-App"]
-            : ["My First Website", "JavaScript Project", "Coming Soon", "Football Analytics App", "German Learning App"],
-
-        projectDescriptions: german
-            ? [
-                "Meine persönliche Portfolio-Website, erstellt mit HTML und CSS.",
-                "Ein Anfängerprojekt zum Üben von JavaScript und interaktiven Funktionen.",
-                "Weitere kreative Projekte und Programmierexperimente.",
-                "Eine App zur Analyse von Fußballspielern anhand von Videos und Statistiken.",
-                "Eine App zum Deutschlernen mit Wortschatz, Grammatik und Aussprache."
-            ]
-            : [
-                "My personal portfolio website built using HTML and CSS.",
-                "A beginner project to practice JavaScript and interactive features.",
-                "More creative projects and programming experiments.",
-                "A football performance analysis app using video and statistics.",
-                "A language learning app for German vocabulary, grammar and pronunciation."
-            ],
-
-        contactTitle: german ? "KONTAKT" : "CONTACT ME",
-        contactIntro: german
-            ? "Hast du ein Projekt oder eine Gelegenheit? Kontaktiere mich gerne."
-            : "Have a project or an opportunity? Feel free to contact me.",
-        email: german ? "Schreib mir" : "Email Me",
-        whatsapp: german ? "WhatsApp kontaktieren" : "WhatsApp Me"
-    };
-
-    const navLinks = document.querySelectorAll("nav a");
-    translations.nav.forEach((text, i) => {
-        if (navLinks[i]) navLinks[i].textContent = text;
-    });
-
-    document.querySelector(".welcome").textContent = translations.welcome;
-    document.querySelector("#typing").textContent = translations.typing;
-    document.querySelector(".home-description").textContent = translations.tagline;
-    document.querySelector(".main-button").textContent = translations.explore;
-
-    document.querySelector("#about h2").textContent = translations.aboutTitle;
-    document.querySelectorAll(".about-content p").forEach((p, i) => {
-        if (translations.about[i]) p.textContent = translations.about[i];
-    });
-
-    document.querySelector("#education h2").textContent = translations.educationTitle;
-    document.querySelector(".education-card h3").textContent = translations.academy;
-    document.querySelector(".education-card h4").textContent = translations.computer;
-    document.querySelectorAll(".education-card p")[0].textContent = translations.department;
-    document.querySelectorAll(".education-card p")[1].textContent = translations.graduation;
-
-    document.querySelector("#skills h2").textContent = translations.skillsTitle;
-    document.querySelector("#skills .section-description").textContent = translations.skillsDescription;
-
-    document.querySelector("#projects h2").textContent = translations.projectsTitle;
-    document.querySelector("#projects .section-description").textContent = translations.projectsDescription;
-document.querySelectorAll(".project-card").forEach((card, i) => {
-    if (translations.projectNames[i]) {
-        card.querySelector("h3").textContent = translations.projectNames[i];
-    }
-
-    if (translations.projectDescriptions[i]) {
-        card.querySelector("p").textContent = translations.projectDescriptions[i];
-    }
-});
-    document.querySelectorAll(".project-card").forEach((card, i) => {
-        if (translations.projectNames[i]) {
-            card.querySelector("h3").textContent = translations.projectNames[i];
-        }
-        if (translations.projectDescriptions[i]) {
-            card.querySelector("p").textContent = translations.projectDescriptions[i];
+    // Navigation
+    document.querySelectorAll("nav a").forEach((link, index) => {
+        if (t.nav[index]) {
+            link.textContent = t.nav[index];
         }
     });
 
-    document.querySelector("#contact h2").textContent = translations.contactTitle;
-    document.querySelector(".contact-intro").textContent = translations.contactIntro;
+    // Home
+    const welcome = document.querySelector(".welcome");
+    if (welcome) welcome.textContent = t.welcome;
 
-    const contactButtons = document.querySelectorAll(".contact-btn");
-    if (contactButtons[0]) contactButtons[0].textContent = translations.email;
-    if (contactButtons[1]) contactButtons[1].textContent = translations.whatsapp;
+    const tagline = document.querySelector(".home-description");
+    if (tagline) tagline.textContent = t.tagline;
 
-    const button = document.querySelector("#languageBtn");
-    button.textContent = german ? "🇬🇧 English" : "🇩🇪 Deutsch";
+    const explore = document.querySelector(".main-button");
+    if (explore) explore.textContent = t.explore;
 
-    document.documentElement.lang = german ? "de" : "en";
-    currentLanguage = german ? "de" : "en";
-}
-let currentLanguage = "en";
+    // About
+    const aboutTitle = document.querySelector("#about h2");
+    if (aboutTitle) aboutTitle.textContent = t.aboutTitle;
 
-function toggleLanguage() {
-    const german = currentLanguage === "en";
-
-    const translations = {
-        nav: german
-            ? ["Startseite", "Über mich", "Ausbildung", "Fähigkeiten", "Projekte", "Kontakt"]
-            : ["Home", "About", "Education", "Skills", "Projects", "Contact"],
-
-        welcome: german ? "WILLKOMMEN IN MEINER DIGITALEN WELT" : "WELCOME TO MY DIGITAL WORLD",
-        typing: german ? "WEBENTWICKLER" : "WEB DEVELOPER",
-        tagline: german ? "Die Zukunft gestalten, eine Codezeile nach der anderen." : "Building the future, one line of code at a time.",
-        explore: german ? "Meine Projekte ansehen" : "Explore My Work",
-
-        aboutTitle: german ? "ÜBER MICH" : "ABOUT ME",
-        about: german
-            ? [
-                "Ich bin Kerolos und studiere Informatik. Ich interessiere mich für Programmierung und Technologie.",
-                "Ich lerne derzeit Webentwicklung und verbessere meine Programmierkenntnisse.",
-                "Mein Ziel ist es, ein professioneller Entwickler zu werden und kreative digitale Lösungen zu entwickeln."
-            ]
-            : [
-                "I'm Kerolos, a Computer Science student interested in programming and technology.",
-                "I'm currently learning web development and improving my coding skills.",
-                "My goal is to become a professional developer and build creative digital solutions."
-            ],
-
-        educationTitle: german ? "MEINE AUSBILDUNG" : "MY EDUCATION",
-        academy: german ? "New Cairo Akademie" : "New Cairo Academy",
-        computer: german ? "Informatik" : "Computer Science",
-        department: german ? "Fachrichtung Informationssysteme" : "Information Systems Department",
-        graduation: german ? "Voraussichtlicher Abschluss: 2027" : "Expected Graduation: 2027",
-
-        skillsTitle: german ? "MEINE FÄHIGKEITEN" : "MY SKILLS",
-        skillsDescription: german ? "Meine aktuelle Lernreise in Programmierung und Technologie." : "My current learning journey in programming and technology.",
-
-        projectsTitle: german ? "MEINE PROJEKTE" : "MY PROJECTS",
-        projectsDescription: german ? "Meine Lernprojekte und kreativen Experimente." : "My learning projects and creative experiments.",
-
-        contactTitle: german ? "KONTAKT" : "CONTACT ME",
-        contactIntro: german ? "Hast du ein Projekt oder eine Gelegenheit? Kontaktiere mich gerne." : "Have a project or an opportunity? Feel free to contact me.",
-        email: german ? "Schreib mir" : "Email Me",
-        whatsapp: german ? "WhatsApp kontaktieren" : "WhatsApp Me"
-    };
-
-    const navLinks = document.querySelectorAll("nav a");
-    translations.nav.forEach((text, i) => {
-        if (navLinks[i]) navLinks[i].textContent = text;
+    document.querySelectorAll(".about-content p").forEach((p, index) => {
+        if (t.about[index]) p.textContent = t.about[index];
     });
 
-    document.querySelector(".welcome").textContent = translations.welcome;
-    document.querySelector("#typing").textContent = translations.typing;
-    document.querySelector(".home-description").textContent = translations.tagline;
-    document.querySelector(".main-button").textContent = translations.explore;
+    // Education
+    const educationTitle = document.querySelector("#education h2");
+    if (educationTitle) educationTitle.textContent = t.educationTitle;
 
-    document.querySelector("#about h2").textContent = translations.aboutTitle;
-    document.querySelectorAll(".about-content p").forEach((p, i) => {
-        if (translations.about[i]) p.textContent = translations.about[i];
+    const academy = document.querySelector(".education-card h3");
+    if (academy) academy.textContent = t.academy;
+
+    const computer = document.querySelector(".education-card h4");
+    if (computer) computer.textContent = t.computer;
+
+    const educationParagraphs = document.querySelectorAll(".education-card p");
+
+    if (educationParagraphs[0]) {
+        educationParagraphs[0].textContent = t.department;
+    }
+
+    if (educationParagraphs[1]) {
+        educationParagraphs[1].textContent = t.graduation;
+    }
+
+    // Skills
+    const skillsTitle = document.querySelector("#skills h2");
+    if (skillsTitle) skillsTitle.textContent = t.skillsTitle;
+
+    const skillsDescription = document.querySelector("#skills .section-description");
+    if (skillsDescription) skillsDescription.textContent = t.skillsDescription;
+
+    // Projects
+    const projectsTitle = document.querySelector("#projects h2");
+    if (projectsTitle) projectsTitle.textContent = t.projectsTitle;
+
+    const projectsDescription = document.querySelector("#projects .section-description");
+    if (projectsDescription) projectsDescription.textContent = t.projectsDescription;
+
+    document.querySelectorAll(".project-card").forEach((card, index) => {
+        const title = card.querySelector("h3");
+        const description = card.querySelector("p");
+
+        if (title && t.projectNames[index]) {
+            title.textContent = t.projectNames[index];
+        }
+
+        if (description && t.projectDescriptions[index]) {
+            description.textContent = t.projectDescriptions[index];
+        }
     });
 
-    document.querySelector("#education h2").textContent = translations.educationTitle;
-    document.querySelector(".education-card h3").textContent = translations.academy;
-    document.querySelector(".education-card h4").textContent = translations.computer;
-    document.querySelectorAll(".education-card p")[0].textContent = translations.department;
-    document.querySelectorAll(".education-card p")[1].textContent = translations.graduation;
+    // Contact
+    const contactTitle = document.querySelector("#contact h2");
+    if (contactTitle) contactTitle.textContent = t.contactTitle;
 
-    document.querySelector("#skills h2").textContent = translations.skillsTitle;
-    document.querySelector("#skills .section-description").textContent = translations.skillsDescription;
-
-    document.querySelector("#projects h2").textContent = translations.projectsTitle;
-    document.querySelector("#projects .section-description").textContent = translations.projectsDescription;
-
-    document.querySelector("#contact h2").textContent = translations.contactTitle;
-    document.querySelector(".contact-intro").textContent = translations.contactIntro;
+    const contactIntro = document.querySelector(".contact-intro");
+    if (contactIntro) contactIntro.textContent = t.contactIntro;
 
     const contactButtons = document.querySelectorAll(".contact-btn");
-    if (contactButtons[0]) contactButtons[0].textContent = translations.email;
-    if (contactButtons[1]) contactButtons[1].textContent = translations.whatsapp;
 
-    const button = document.querySelector("#languageBtn");
-    button.textContent = german ? "🇬🇧 English" : "🇩🇪 Deutsch";
+    if (contactButtons[0]) contactButtons[0].textContent = t.email;
+    if (contactButtons[1]) contactButtons[1].textContent = t.whatsapp;
 
-    document.documentElement.lang = german ? "de" : "en";
-    currentLanguage = german ? "de" : "en";
+    // Language Button
+    const languageButton = document.getElementById("languageBtn");
+
+    if (languageButton) {
+        languageButton.textContent =
+            currentLanguage === "de" ? "🇬🇧 English" : "🇩🇪 Deutsch";
+    }
+
+    // Page Language
+    document.documentElement.lang = currentLanguage;
+
+    // Restart typing animation in the selected language
+    startTyping();
 }
